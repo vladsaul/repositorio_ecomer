@@ -1,0 +1,180 @@
+:root {
+    --retro-purple: #6a0dad;
+    --retro-blue: #4169e1;
+    --retro-green: #32cd32;
+    --retro-red: #ff4500;
+    --retro-yellow: #ffd700;
+    --dark-bg: #1a1a2e;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.retro-font {
+    font-family: 'Press Start 2P', cursive;
+}
+
+.navbar-brand {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--retro-purple) !important;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.product-card {
+    border: none;
+    transition: transform 0.3s;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.product-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.retro-badge {
+    background-color: var(--retro-purple);
+    color: white;
+    font-size: 0.7rem;
+}
+
+.price {
+    color: var(--retro-red);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    transition: right 0.3s ease;
+    z-index: 1050;
+    overflow-y: auto;
+}
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1040;
+    display: none;
+}
+
+.cart-overlay.show {
+    display: block;
+}
+
+.cart-item {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.cart-item-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+.quantity-controls button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background-color: #eee;
+    border-radius: 50%;
+}
+
+.btn-retro {
+    background-color: var(--retro-purple);
+    color: white;
+    border: none;
+}
+
+.btn-retro:hover {
+    background-color: var(--retro-blue);
+    color: white;
+}
+
+.footer {
+    background-color: var(--dark-bg);
+    color: white;
+    padding: 40px 0;
+}
+
+/* Estilos para filtros activos */
+.filter-btn.active {
+    background-color: var(--retro-purple);
+    color: white;
+    border-color: var(--retro-purple);
+}
+
+/* Secciones ocultas inicialmente */
+.section-hidden {
+    display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .hero-section {
+        padding: 60px 0;
+    }
+    
+    .hero-section h1 {
+        font-size: 1.5rem;
+    }
+    
+    .filter-btn {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 0.9rem;
+    }
+    
+    .hero-section h1 {
+        font-size: 1.2rem;
+    }
+    
+    .product-card .card-title {
+        font-size: 1rem;
+    }
+    
+    .price {
+        font-size: 1rem;
+    }
+}
